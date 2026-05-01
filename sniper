@@ -249,6 +249,10 @@ case $key in
     ;;
     -t)
     TARGET="$2"
+    if [[ "$TARGET" == *..* ]] || [[ "$TARGET" == /* ]]; then
+      echo "Error: Invalid target. Path traversal or absolute paths are not allowed."
+      exit 1
+    fi
     shift # past argument
     shift # past argument
     ;;
