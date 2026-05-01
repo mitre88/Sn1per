@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
 # This file is part of webscreenshot.
@@ -405,7 +405,7 @@ def main():
     try :
         options.log_level = LOGLEVELS[options.verbosity]
         logger_gen.setLevel(options.log_level)
-    except :
+    except KeyError :
         parser.error("Please specify a valid log level")
         
     if (options.input_file == None and (len(arguments) > 1 or len(arguments) == 0)):

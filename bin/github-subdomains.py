@@ -82,9 +82,8 @@ if args.token:
     t_tokens = args.token.split(',')
 else:
     if os.path.isfile(TOKENS_FILE):
-        fp = open(TOKENS_FILE,'r')
-        t_tokens = fp.read().split("\n")
-        fp.close()
+        with open(TOKENS_FILE,'r') as fp:
+            t_tokens = fp.read().split("\n")
 
 if not len(t_tokens):
     parser.error( 'auth token is missing' )
